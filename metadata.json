@@ -1,0 +1,8 @@
+{
+  "name": "Goals",
+  "description": "Free, offline-first goals, habits, and five-horizon planning app that stores all data locally on your device.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

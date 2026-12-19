@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand: #4F46E5;
+  --brand-2: #7C3AED;
+  --brand-soft: #EEF2FF;
+  --brand-ink: #FFFFFF;
+  --accent: #F59E0B;
+  --success: #16A34A;
+  --danger: #E11D48;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --elevated: #F1F5F9;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-muted: #64748B;
+}
+
+.dark {
+  --brand: #818CF8;
+  --brand-2: #A78BFA;
+  --brand-soft: rgba(129, 140, 248, 0.16);
+  --brand-ink: #0B1020;
+  --accent: #FBBF24;
+  --success: #4ADE80;
+  --danger: #FB7185;
+  --bg: #0B1020;
+  --surface: #121A2E;
+  --elevated: #1A2440;
+  --border: #26314F;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+  text-wrap: balance;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .font-display {
+  font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.font-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Calm micro-interactions */
+.ease-calm {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 180ms;
+}
+
+@keyframes celebrate-pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  45% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes confetti-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, -64px), 0) rotate(var(--rot, 140deg)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, -120px), 0) rotate(var(--rot, 240deg)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-celebrate-pop {
+  animation: celebrate-pop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-confetti {
+  animation: confetti-float 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti-burst {
+  animation: confetti-burst 960ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheet-up 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Time-of-day gradient greeting banners */
+.greeting-morning {
+  background: linear-gradient(135deg, #F59E0B 0%, #FB7185 100%);
+}
+.greeting-afternoon {
+  background: linear-gradient(135deg, #0EA5E9 0%, #4F46E5 100%);
+}
+.greeting-evening {
+  background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+}
+.greeting-night {
+  background: linear-gradient(135deg, #0F172A 0%, #312E81 100%);
+}
+
+.dark .greeting-morning {
+  background: linear-gradient(135deg, #B45309 0%, #9F1239 100%);
+}
+.dark .greeting-afternoon {
+  background: linear-gradient(135deg, #0369A1 0%, #3730A3 100%);
+}
+.dark .greeting-evening {
+  background: linear-gradient(135deg, #3730A3 0%, #6D28D9 100%);
+}
+.dark .greeting-night {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+}
+
+/* Clean native print view */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-credit-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    color: #64748b;
+  }
+}
+
+.print-credit-footer {
+  display: none;
+}

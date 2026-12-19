@@ -1,11 +1,24 @@
-<div align="center">
+# Goals — Offline-First Planner
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A free, local-only, offline-first Progressive Web App (PWA) for connected five-horizon planning (**Daily → Weekly → Monthly → Yearly → Lifetime**), habits, reviews, focus sessions, and insights.
 
-  <h1>Built with AI Studio</h2>
+- **100% Free & Local**: No login, no cloud, no ads, no subscriptions, and no backend. Everything is stored locally on your device in IndexedDB.
+- **Installable PWA**: Works offline with relative paths (`./`), a precaching service worker, home-screen shortcuts, and icons for Android, desktop, and iOS Safari.
+- **Bilingual**: English (LTR) and Urdu (RTL).
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Local Development
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+npm install
+npm run dev
+```
 
-</div>
+## Build & Deploy to GitHub Pages
+
+1. Run `npm run build` — static assets output to `dist/` with relative paths (`base: './'`).
+2. Push to GitHub and configure **Settings → Pages → Source: GitHub Actions** to publish `dist/`.
+3. Open your HTTPS GitHub Pages URL and tap **Install app** (or **Add to Home Screen** on iOS Safari).
+
+---
+
+Developed by [Grashie Technologix](https://grashietechnologix.com/)
